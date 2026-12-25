@@ -1,6 +1,8 @@
 pandas
 numpy
+scipy
 scikit-learn
+joblib
 hazm
 matplotlib
 seaborn

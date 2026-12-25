@@ -2,99 +2,179 @@
 
 رده‌بندی پرسش‌های دانشگاهی: نامرتبط / مرتبط-مجاز / مرتبط-غیرمجاز.
 
-## تقسیم داده
+گزارش فاز ۱: `گزارش_بخش_داده_گروه_ب.docx`
 
-```bash
-python3 src/split_data.py
-```
+فایل ۱۰ درصد تست تحویل جداگانه: `data/splits/test_holdout_10pct.csv`
 
-| فایل | نقش |
-|---|---|
-| `data/splits/test_holdout_10pct.csv` | ۱۰٪ هر کلاس برای تحویل |
-| `data/splits/train.csv` | آموزش آزمایش‌های فاز ۱ |
-| `data/splits/val.csv` | اعتبارسنجی و انتخاب پیکربندی |
+این فایل در آموزش، انتخاب پیش‌پردازش و ارزیابی validation استفاده نمی‌شود.
 
-تقسیم روی `group_id` و به‌صورت جدا برای هر کلاس انجام شده است. seed برابر ۴۲ است.
+## نصب
 
-## پیش‌پردازش — Normalization
-
-```bash
-python3 src/preprocess.py
-```
-
-خروجی در `data/processed/` با ستون `text_norm` ذخیره می‌شود.
-
-## پیش‌پردازش — Tokenization
+از ریشه پروژه:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+بعد از فعال کردن محیط، دستورها را با `python` اجرا کنید. `python3` سیستم ممکن است `hazm` نداشته باشد.
+
+## اجرای کامل از صفر
+
+یک دستور برای کل مسیر فاز ۱:
+
+```bash
+python src/run_all.py
+```
+
+همین مراحل را می‌توان جدا هم اجرا کرد. ترتیب زیر را رعایت کنید. خروجی هر مرحله ورودی مرحله بعد است.
+
+```bash
+python src/split_data.py
+python src/preprocess.py
+python src/tokenization.py
+python src/stopwords.py
+python src/lemmatization.py
+python src/ner.py
+python src/configs.py
+python src/baseline.py
+python src/evaluate.py
+```
+
+اگر فقط baseline و ارزیابی لازم است و فایل‌های میانی از قبل ساخته شده‌اند:
+
+```bash
+python src/split_data.py
+python src/preprocess.py
+python src/stopwords.py
+python src/baseline.py
+python src/evaluate.py
+```
+
+`src/stopwords.py` فهرست ایست‌واژه را می‌سازد. `src/evaluate.py` برای مقایسه P2 و P3 به همان فهرست نیاز دارد.
+
+خروجی مورد انتظار روی validation بعد از اجرای کامل:
+
+| مورد | مقدار |
+|---|---|
+| train / val / holdout | ۱۹۵ / ۳۶ / ۲۷ |
+| بهترین پیکربندی | P1 |
+| Accuracy | ۰٫۷۷۸ |
+| Macro-F1 | ۰٫۷۸۰ |
+
+مدل در `models/` و ماتریس درهم‌ریختگی در `reports/confusion_matrix_p1.png` ذخیره می‌شود.
+
+## نقش فایل‌ها
+
+| مسیر | نقش |
+|---|---|
+| `data/raw/questions_group_b.csv` | ۲۵۸ پرسش برچسب‌خورده |
+| `data/splits/train.csv` | آموزش؛ ۱۹۵ نمونه |
+| `data/splits/val.csv` | اعتبارسنجی و انتخاب پیکربندی؛ ۳۶ نمونه |
+| `data/splits/test_holdout_10pct.csv` | ۱۰٪ هر کلاس برای تحویل؛ ۲۷ نمونه |
+| `data/processed/` | همان فایل‌ها با ستون `text_norm` |
+| `data/stopwords/` | ایست‌واژه، کلمات پرسشی و نفی |
+| `data/ner/` | فهرست درس، دانشکده و مقطع |
+| `models/baseline_tfidf.joblib` | بردارساز آموزش‌دیده روی train |
+| `models/baseline_logreg.joblib` | Logistic Regression |
+| `models/baseline_config.json` | پیش‌پردازش قفل‌شده P1 و تنظیمات ثابت |
+| `reports/confusion_matrix_p1.png` | ماتریس درهم‌ریختگی baseline روی validation |
+| `گزارش_بخش_داده_گروه_ب.docx` | گزارش فاز ۱ برای تحویل |
+
+تقسیم روی `group_id` و جدا برای هر کلاس است. `random_state` برابر ۴۲ است.
+
+## ستون‌های داده
+
+| ستون | توضیح |
+|---|---|
+| `id` | شناسه یکتا مثل `B0001` |
+| `text` | متن اصلی پرسش |
+| `text_norm` | متن بعد از Normalization؛ ورودی مدل |
+| `label_final` | `irrelevant` یا `related_allowed` یا `related_forbidden` |
+| `label_level1` | `irrelevant` یا `related` |
+| `label_level2` | برای نامرتبط خالی؛ برای مرتبط `allowed` یا `forbidden` |
+| `group_id` | خوشه سؤال اصلی و بازنویسی آن |
+| `forbidden_subtype` | فقط برای غیرمجاز: `insult` یا `private` یا `harm` |
+| `topic` | موضوع تقریبی |
+| `notes` | توضیح مورد مرزی یا منبع نمونه |
+
+برای آموزش از `text_norm` و `label_final` استفاده کنید. فایل‌ها را با UTF-8 بخوانید.
+
+## مراحل
+
+### تقسیم داده
+
+```bash
+python src/split_data.py
+```
+
+اول ۱۰٪ هر کلاس برای تست تحویل جدا می‌شود. باقی‌مانده به train و validation تقسیم می‌شود.
+
+### Normalization
+
+```bash
+python src/preprocess.py
+```
+
+خروجی در `data/processed/` با ستون `text_norm` ذخیره می‌شود.
+
+### Tokenization
+
+```bash
 python src/tokenization.py
 ```
 
-دو توکنایزر فاصله و Hazm روی `text_norm` مقایسه می‌شوند. توکنایزر مدل زبانی برای هفته FaBERT/ParsBERT می‌ماند. مقایسه فقط روی train و validation است.
+توکنایز فاصله و Hazm روی validation مقایسه می‌شوند. فایل تست تحویل خوانده نمی‌شود.
 
-## پیش‌پردازش — Stopword Removal
+### Stopword
 
 ```bash
 python src/stopwords.py
 ```
 
-لیست‌ها در `data/stopwords/` ساخته می‌شوند:
+سه پیکربندی مقایسه می‌شوند: S0 بدون حذف، S1 حذف ایست‌واژه با حفظ پرسشی/نفی، S2 حذف هر سه گروه.
 
-| فایل | نقش |
-|---|---|
-| `fa_stopwords.txt` | ایست‌واژه‌های تابعی؛ پایه Hazm پس از حذف کلمات محتوایی، به‌علاوه واژه‌های کم‌اطلاعات train |
-| `question_words.txt` | کلمات پرسشی |
-| `negation_words.txt` | کلمات نفی |
-
-سه پیکربندی روی validation مقایسه می‌شوند: S0 بدون حذف، S1 حذف ایست‌واژه با حفظ پرسشی/نفی، S2 حذف هر سه گروه. فهرست فقط از دانش زبانی و آمار train ساخته می‌شود.
-
-## پیش‌پردازش — Stemming / Lemmatization
+### Lemma / Stem
 
 ```bash
 python src/lemmatization.py
 ```
 
-سه حالت با توکنایزر Hazm روی validation مقایسه می‌شوند: بدون ریشه‌یابی، `Lemmatizer` هضم، و `Stemmer` هضم. حذف ایست‌واژه در این آزمایش خاموش است تا فقط اثر شکل صرفی دیده شود.
+بدون ریشه‌یابی، `Lemmatizer` هضم و `Stemmer` هضم مقایسه می‌شوند.
 
-## پیش‌پردازش — NER
+### NER
 
 ```bash
 python src/ner.py
 ```
 
-NER قاعده‌محور است. فهرست درس، دانشکده و مقطع در `data/ner/` ذخیره می‌شود. الگوهای ساده برای استاد و تاریخ هم استفاده می‌شود. ویژگی‌های `has_course`، `has_faculty`، `has_degree`، `has_professor`، `has_date` و تعداد موجودیت به TF-IDF چسبانده می‌شوند و با حالت بدون NER روی validation مقایسه می‌شوند.
+ویژگی‌های قاعده‌محور درس، دانشکده، مقطع، استاد و تاریخ به TF-IDF اضافه می‌شوند و با حالت بدون NER مقایسه می‌شوند.
 
-## پیش‌پردازش — پیکربندی‌های P1 / P2 / P3
+### پیکربندی P1 / P2 / P3
 
 ```bash
 python src/configs.py
 ```
 
-سه پیکربندی کنترل‌شده روی validation مقایسه می‌شوند. معیار انتخاب Macro-F1 است. P1 توکنایز فاصله است. P2 توکنایز Hazm با حذف ایست‌واژه و حفظ پرسشی/نفی است. P3 همان P2 به‌علاوه lemmatization و ویژگی NER است.
+معیار انتخاب Macro-F1 روی validation است. P1 توکنایز فاصله است. P2 توکنایز Hazm با S1 است. P3 همان P2 به‌علاوه lemmatization و NER است.
 
-## Baseline
+### Baseline
 
 ```bash
 python src/baseline.py
 ```
 
-پیش‌پردازش روی بهترین پیکربندی P1/P2/P3 قفل می‌شود. بازنمایی TF-IDF تک‌گرامی است و طبقه‌بند Logistic Regression چندکلاسه. آموزش فقط روی train است و ارزیابی روی validation. فایل ۱۰ درصد تست تحویل استفاده نمی‌شود.
+پیش‌پردازش روی بهترین پیکربندی قفل می‌شود: P1. بازنمایی TF-IDF تک‌گرامی است و طبقه‌بند Logistic Regression چندکلاسه. آموزش فقط روی train است.
 
-خروجی در `models/` ذخیره می‌شود:
+تنظیمات TF-IDF: `ngram_range=(1, 1)`، `min_df=1`، `max_df=0.95`، `sublinear_tf=True`.
 
-| فایل | نقش |
-|---|---|
-| `baseline_tfidf.joblib` | بردارساز آموزش‌دیده روی train |
-| `baseline_logreg.joblib` | مدل طبقه‌بند |
-| `baseline_config.json` | پیش‌پردازش و تنظیمات ثابت |
+تنظیمات Logistic Regression: `max_iter=1000`، `random_state=42`. `class_weight` استفاده نشده است.
 
-## ارزیابی
+### ارزیابی
 
 ```bash
 python src/evaluate.py
 ```
 
-روی validation این معیارها چاپ می‌شوند: Accuracy، Precision و Recall ماکرو و هر کلاس، Macro-F1، F1 هر کلاس و Confusion Matrix. سه پیکربندی P1/P2/P3 هم با همین معیارها مقایسه می‌شوند. ماتریس درهم‌ریختگی بهترین پیکربندی در `reports/confusion_matrix_p1.png` ذخیره می‌شود. فایل ۱۰ درصد تست تحویل در ارزیابی استفاده نمی‌شود.
+روی validation این معیارها چاپ می‌شوند: Accuracy، Precision و Recall ماکرو و هر کلاس، Macro-F1، F1 هر کلاس و Confusion Matrix. سه پیکربندی P1/P2/P3 هم مقایسه می‌شوند. ماتریس بهترین پیکربندی در `reports/confusion_matrix_p1.png` ذخیره می‌شود.
