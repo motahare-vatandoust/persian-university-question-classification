@@ -15,3 +15,11 @@ python3 src/split_data.py
 | `data/splits/val.csv` | اعتبارسنجی و انتخاب پیکربندی |
 
 تقسیم روی `group_id` و به‌صورت جدا برای هر کلاس انجام شده است. seed برابر ۴۲ است.
+
+## پیش‌پردازش — Normalization
+
+```bash
+python3 src/preprocess.py
+```
+
+خروجی در `data/processed/` با ستون `text_norm` ذخیره می‌شود.
