@@ -90,3 +90,11 @@ python src/baseline.py
 | `baseline_tfidf.joblib` | بردارساز آموزش‌دیده روی train |
 | `baseline_logreg.joblib` | مدل طبقه‌بند |
 | `baseline_config.json` | پیش‌پردازش و تنظیمات ثابت |
+
+## ارزیابی
+
+```bash
+python src/evaluate.py
+```
+
+روی validation این معیارها چاپ می‌شوند: Accuracy، Precision و Recall ماکرو و هر کلاس، Macro-F1، F1 هر کلاس و Confusion Matrix. سه پیکربندی P1/P2/P3 هم با همین معیارها مقایسه می‌شوند. ماتریس درهم‌ریختگی بهترین پیکربندی در `reports/confusion_matrix_p1.png` ذخیره می‌شود. فایل ۱۰ درصد تست تحویل در ارزیابی استفاده نمی‌شود.
