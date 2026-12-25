@@ -1,0 +1,32 @@
+{
+  "preprocess": "P1",
+  "text_column": "text_norm",
+  "tokenizer": "space",
+  "stopword": false,
+  "lemma": false,
+  "ner": false,
+  "tfidf": {
+    "analyzer": "space_tokenize",
+    "ngram_range": [
+      1,
+      1
+    ],
+    "min_df": 1,
+    "max_df": 0.95,
+    "sublinear_tf": true
+  },
+  "logreg": {
+    "max_iter": 1000,
+    "random_state": 42,
+    "class_weight": null
+  },
+  "labels": [
+    "irrelevant",
+    "related_allowed",
+    "related_forbidden"
+  ],
+  "n_train": 195,
+  "n_val": 36,
+  "val_accuracy": 0.7778,
+  "val_macro_f1": 0.7799
+}

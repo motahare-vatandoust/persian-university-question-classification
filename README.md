@@ -74,3 +74,19 @@ python src/configs.py
 ```
 
 سه پیکربندی کنترل‌شده روی validation مقایسه می‌شوند. معیار انتخاب Macro-F1 است. P1 توکنایز فاصله است. P2 توکنایز Hazm با حذف ایست‌واژه و حفظ پرسشی/نفی است. P3 همان P2 به‌علاوه lemmatization و ویژگی NER است.
+
+## Baseline
+
+```bash
+python src/baseline.py
+```
+
+پیش‌پردازش روی بهترین پیکربندی P1/P2/P3 قفل می‌شود. بازنمایی TF-IDF تک‌گرامی است و طبقه‌بند Logistic Regression چندکلاسه. آموزش فقط روی train است و ارزیابی روی validation. فایل ۱۰ درصد تست تحویل استفاده نمی‌شود.
+
+خروجی در `models/` ذخیره می‌شود:
+
+| فایل | نقش |
+|---|---|
+| `baseline_tfidf.joblib` | بردارساز آموزش‌دیده روی train |
+| `baseline_logreg.joblib` | مدل طبقه‌بند |
+| `baseline_config.json` | پیش‌پردازش و تنظیمات ثابت |
