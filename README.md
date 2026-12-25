@@ -23,3 +23,14 @@ python3 src/preprocess.py
 ```
 
 خروجی در `data/processed/` با ستون `text_norm` ذخیره می‌شود.
+
+## پیش‌پردازش — Tokenization
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python src/tokenization.py
+```
+
+دو توکنایزر فاصله و Hazm روی `text_norm` مقایسه می‌شوند. توکنایزر مدل زبانی برای هفته FaBERT/ParsBERT می‌ماند. مقایسه فقط روی train و validation است.
