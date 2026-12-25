@@ -50,3 +50,11 @@ python src/stopwords.py
 | `negation_words.txt` | کلمات نفی |
 
 سه پیکربندی روی validation مقایسه می‌شوند: S0 بدون حذف، S1 حذف ایست‌واژه با حفظ پرسشی/نفی، S2 حذف هر سه گروه. فهرست فقط از دانش زبانی و آمار train ساخته می‌شود.
+
+## پیش‌پردازش — Stemming / Lemmatization
+
+```bash
+python src/lemmatization.py
+```
+
+سه حالت با توکنایزر Hazm روی validation مقایسه می‌شوند: بدون ریشه‌یابی، `Lemmatizer` هضم، و `Stemmer` هضم. حذف ایست‌واژه در این آزمایش خاموش است تا فقط اثر شکل صرفی دیده شود.
