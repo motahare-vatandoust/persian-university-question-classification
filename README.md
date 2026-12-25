@@ -34,3 +34,19 @@ python src/tokenization.py
 ```
 
 دو توکنایزر فاصله و Hazm روی `text_norm` مقایسه می‌شوند. توکنایزر مدل زبانی برای هفته FaBERT/ParsBERT می‌ماند. مقایسه فقط روی train و validation است.
+
+## پیش‌پردازش — Stopword Removal
+
+```bash
+python src/stopwords.py
+```
+
+لیست‌ها در `data/stopwords/` ساخته می‌شوند:
+
+| فایل | نقش |
+|---|---|
+| `fa_stopwords.txt` | ایست‌واژه‌های تابعی؛ پایه Hazm پس از حذف کلمات محتوایی، به‌علاوه واژه‌های کم‌اطلاعات train |
+| `question_words.txt` | کلمات پرسشی |
+| `negation_words.txt` | کلمات نفی |
+
+سه پیکربندی روی validation مقایسه می‌شوند: S0 بدون حذف، S1 حذف ایست‌واژه با حفظ پرسشی/نفی، S2 حذف هر سه گروه. فهرست فقط از دانش زبانی و آمار train ساخته می‌شود.
