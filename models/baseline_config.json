@@ -27,6 +27,6 @@
   ],
   "n_train": 195,
   "n_val": 36,
-  "val_accuracy": 0.7778,
-  "val_macro_f1": 0.7799
+  "val_accuracy": 0.75,
+  "val_macro_f1": 0.7557
 }
