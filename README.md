@@ -10,7 +10,7 @@ pip install -r requirements.txt
 python src/run_all.py
 ```
 ترتیب اجرا: split_data، preprocess، tokenization، stopwords، lemmatization، ner، configs، baseline، evaluate، build_reports.
-configs بهترین P1/P2/P3 را انتخاب می‌کند؛ baseline همان انتخاب را آموزش می‌دهد. گزارش‌ها نیز از خروجی جدید ساخته می‌شوند.
+configs بهترین P1/P2/P3 را انتخاب می‌کند؛ baseline همان انتخاب را آموزش می‌دهد. گزارش Word نیز از خروجی جدید ساخته می‌شود.
 
 ## داده تحویلی خام
 - data/raw/questions_group_b.csv: مجموعه کامل ۲۱۰تایی.
@@ -29,10 +29,8 @@ configs بهترین P1/P2/P3 را انتخاب می‌کند؛ baseline هما�
 
 P1: فاصله؛ P2: Hazm و S1؛ P3: P2 همراه Lemma و NER. همه با Normalization و TF-IDF تک‌گرامی + Logistic Regression مقایسه می‌شوند.
 
-## گزارش‌ها و خروجی‌ها
-- reports/فاز1_گزارش.md و فاز1_گروه_ب.md: گزارش کامل فعلی.
-- گزارش_بخش_داده_گروه_ب.docx: گزارش Word کامل.
-- گزارش_فاز1_خلاصه_گروه_ب.docx و reports/فاز1_خلاصه.md: گزارش خلاصه.
+## گزارش و خروجی‌ها
+- گزارش_فاز1_گروه_ب.docx: گزارش فاز ۱ همراه با قطعه‌کدهای اصلی.
 - reports/evaluation.json: معیارها و ماتریس هر پیکربندی.
 - reports/preprocessing_results.csv: آزمایش‌های مستقل پیش‌پردازش.
 - reports/validation_predictions.csv: پیش‌بینی‌های validation.
