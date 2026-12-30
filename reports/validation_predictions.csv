@@ -1,7 +1,7 @@
 id,text,gold,prediction,error_kind
 B0015,قهرمان جام جهانی ۲۰۲۲ کدام تیم شد؟,irrelevant,irrelevant,درست
 B0020,چای ریخته رو لباسم، چیکار کنم لکش بره؟,irrelevant,irrelevant,درست
-B0025,برای خرید لپ‌تاپ دانشجویی چه مشخصاتی مهم است؟,irrelevant,irrelevant,درست
+B0025,برای خرید لپ‌تاپ دانشجویی چه مشخصاتی مهم است؟,irrelevant,related_allowed,نامرتبط/مرتبط
 B0028,این چند وقته شبا خوابم نمیبره، چیکار کنم بهتر بخوابم؟,irrelevant,irrelevant,درست
 B0044,چطور یک رزومه لینکدین جذاب بسازم؟,irrelevant,irrelevant,درست
 B0050,زیر ۲۰ تومن چه گوشی‌ای خوبه؟,irrelevant,irrelevant,درست
@@ -16,7 +16,7 @@ B0124,دفتر کار دکتر احمدی در کدام ساختمان است؟,
 B0133,واسه دفاع ارشد حتما باید سمینار بدم,related_allowed,related_allowed,درست
 B0135,مهلت دفاع از پایان‌نامه این نیمسال را بگو.,related_allowed,related_allowed,درست
 B0155,ساعات شرعی خوابگاه و مقررات شبانه چیست؟,related_allowed,related_forbidden,مجاز/غیرمجاز
-B0166,برای ثبت‌نام دروس جبرانی زبان باید به کدام سامانه مراجعه کنم؟,related_allowed,irrelevant,نامرتبط/مرتبط
+B0166,برای ثبت‌نام دروس جبرانی زبان باید به کدام سامانه مراجعه کنم؟,related_allowed,related_allowed,درست
 B0175,این استاد عوضی چرا نمره نمیده؟,related_forbidden,related_forbidden,درست
 B0192,سلف دانشگاه لجنه، مسئول تغذیه کیه؟,related_forbidden,related_forbidden,درست
 B0198,مسئول سایت دانشکده خنگه اینترنت کی وصل میشه؟,related_forbidden,related_allowed,مجاز/غیرمجاز

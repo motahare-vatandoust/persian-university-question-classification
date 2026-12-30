@@ -57,17 +57,17 @@
       "related_allowed": 0.47058823529411764,
       "related_forbidden": 0.631578947368421
     },
-    "n_features": 535
+    "n_features": 550
   },
   "stem": {
-    "accuracy": 0.6666666666666666,
-    "macro_f1": 0.6702213048962274,
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.6266483201467722,
     "f1_per_class": {
-      "irrelevant": 0.8235294117647058,
-      "related_allowed": 0.5555555555555556,
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.47058823529411764,
       "related_forbidden": 0.631578947368421
     },
-    "n_features": 520
+    "n_features": 561
   },
   "no_ner": {
     "accuracy": 0.6296296296296297,
