@@ -314,7 +314,7 @@ def main():
     best = max(configs, key=lambda mode: (results[mode]["macro_f1"], results[mode]["accuracy"]))
     print()
     print("بهترین پیکربندی بر اساس Macro-F1 روی validation:", best)
-    print("علائم نگارشی مثل ؟ و . ایست‌واژه حساب نشدند؛ توزیع آن‌ها بین کلاس‌ها متوازن شده است.")
+    print("علائم نگارشی مثل ؟ و . ایست‌واژه حساب نشدند.")
 
     q_val = sum(
         tok in question_words

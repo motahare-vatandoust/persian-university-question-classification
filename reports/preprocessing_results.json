@@ -1,0 +1,102 @@
+{
+  "space": {
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6592592592592592,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.5,
+      "related_forbidden": 0.7
+    },
+    "n_features": 586
+  },
+  "hazm": {
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.6266483201467722,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.47058823529411764,
+      "related_forbidden": 0.631578947368421
+    },
+    "n_features": 569
+  },
+  "S0": {
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.6266483201467722,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.47058823529411764,
+      "related_forbidden": 0.631578947368421
+    },
+    "n_features": 569
+  },
+  "S1": {
+    "accuracy": 0.5555555555555556,
+    "macro_f1": 0.5608465608465608,
+    "f1_per_class": {
+      "irrelevant": 0.6666666666666666,
+      "related_allowed": 0.4444444444444444,
+      "related_forbidden": 0.5714285714285714
+    },
+    "n_features": 524
+  },
+  "S2": {
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.623391812865497,
+    "f1_per_class": {
+      "irrelevant": 0.7368421052631579,
+      "related_allowed": 0.5333333333333333,
+      "related_forbidden": 0.6
+    },
+    "n_features": 502
+  },
+  "lemma": {
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.6266483201467722,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.47058823529411764,
+      "related_forbidden": 0.631578947368421
+    },
+    "n_features": 535
+  },
+  "stem": {
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6702213048962274,
+    "f1_per_class": {
+      "irrelevant": 0.8235294117647058,
+      "related_allowed": 0.5555555555555556,
+      "related_forbidden": 0.631578947368421
+    },
+    "n_features": 520
+  },
+  "no_ner": {
+    "accuracy": 0.6296296296296297,
+    "macro_f1": 0.6266483201467722,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.47058823529411764,
+      "related_forbidden": 0.631578947368421
+    },
+    "n_features": 569
+  },
+  "ner": {
+    "accuracy": 0.7407407407407407,
+    "macro_f1": 0.7379887627565647,
+    "f1_per_class": {
+      "irrelevant": 0.8888888888888888,
+      "related_allowed": 0.5882352941176471,
+      "related_forbidden": 0.7368421052631579
+    },
+    "n_features": 575
+  },
+  "no_normalization": {
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6592592592592592,
+    "f1_per_class": {
+      "irrelevant": 0.7777777777777778,
+      "related_allowed": 0.5,
+      "related_forbidden": 0.7
+    },
+    "n_features": 586
+  }
+}

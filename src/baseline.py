@@ -12,16 +12,14 @@ from sklearn.metrics import accuracy_score, f1_score
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tokenization import tokenize_space
+from configs import get_configs
+from ner import feature_matrix
+from scipy.sparse import hstack
 
 PROCESSED_DIR = ROOT / "data" / "processed"
 MODEL_DIR = ROOT / "models"
 SEED = 42
 LABELS = ("irrelevant", "related_allowed", "related_forbidden")
-
-# بهترین P1/P2/P3 روی validation، با معیار Macro-F1.
-PREPROCESS = "P1"
-
 
 def read_rows(path):
     with path.open(encoding="utf-8", newline="") as f:
@@ -35,21 +33,21 @@ def level1(label):
 
 
 def main():
+    selected = json.loads((MODEL_DIR / 'selected_preprocess.json').read_text())['best']
+    analyzer, use_ner = next((a, n) for name, a, n in get_configs() if name == selected)
     train_rows = read_rows(PROCESSED_DIR / "train.csv")
     val_rows = read_rows(PROCESSED_DIR / "val.csv")
     if "text_norm" not in train_rows[0]:
         raise SystemExit("ستون text_norm نیست. اول python3 src/preprocess.py را اجرا کنید.")
 
     print("Baseline فاز ۱")
-    print("پیش‌پردازش قفل‌شده:", PREPROCESS)
-    print("توکنایز: فاصله روی text_norm")
-    print("حذف ایست‌واژه: خیر | لم: خیر | NER: خیر")
+    print("پیش‌پردازش منتخب:", selected)
     print("آموزش:", len(train_rows), "| validation:", len(val_rows))
     print("فایل ۱۰ درصد تست تحویل خوانده نشد.")
     print()
 
     vectorizer = TfidfVectorizer(
-        analyzer=tokenize_space,
+        analyzer=analyzer,
         ngram_range=(1, 1),
         min_df=1,
         max_df=0.95,
@@ -57,6 +55,9 @@ def main():
     )
     x_train = vectorizer.fit_transform([row["text_norm"] for row in train_rows])
     x_val = vectorizer.transform([row["text_norm"] for row in val_rows])
+    if use_ner:
+        x_train = hstack([x_train, feature_matrix(train_rows)])
+        x_val = hstack([x_val, feature_matrix(val_rows)])
     y_train = [row["label_final"] for row in train_rows]
     y_val = [row["label_final"] for row in val_rows]
 
@@ -97,14 +98,14 @@ def main():
     joblib.dump(vectorizer, MODEL_DIR / "baseline_tfidf.joblib")
     joblib.dump(clf, MODEL_DIR / "baseline_logreg.joblib")
     config = {
-        "preprocess": PREPROCESS,
+        "preprocess": selected,
         "text_column": "text_norm",
-        "tokenizer": "space",
-        "stopword": False,
-        "lemma": False,
-        "ner": False,
+        "tokenizer": "space" if selected == 'P1' else 'hazm',
+        "stopword": selected != 'P1',
+        "lemma": selected == 'P3',
+        "ner": use_ner,
         "tfidf": {
-            "analyzer": "space_tokenize",
+            "analyzer": selected,
             "ngram_range": [1, 1],
             "min_df": 1,
             "max_df": 0.95,

@@ -15,6 +15,8 @@ STEPS = (
     "configs.py",
     "baseline.py",
     "evaluate.py",
+    "build_reports.py",
+    "verify_project.py",
 )
 
 
@@ -28,7 +30,7 @@ def main():
         subprocess.check_call([python, str(script)], cwd=str(ROOT))
     print()
     print("اجرای کامل فاز ۱ تمام شد.")
-    print("مدل در models/ و ماتریس در reports/confusion_matrix_p1.png ذخیره شد.")
+    print("مدل در models/ و ماتریس و گزارش‌ها در reports/ ذخیره شدند.")
 
 
 if __name__ == "__main__":

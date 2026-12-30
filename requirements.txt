@@ -6,3 +6,4 @@ joblib
 hazm
 matplotlib
 seaborn
+python-docx

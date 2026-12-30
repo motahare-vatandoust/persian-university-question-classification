@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -259,7 +260,7 @@ def main():
         print(f"{row_name:<10}  {cm[i, 0]:^7}  {cm[i, 1]:^4}  {cm[i, 2]:^7}")
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    fig_path = REPORT_DIR / "confusion_matrix_p1.png"
+    fig_path = REPORT_DIR / "confusion_matrix.png"
     plot_cm(cm, fig_path)
     print()
     print("شکل ذخیره شد:", fig_path)
@@ -315,13 +316,12 @@ def main():
         print(f"  {row['id']}  واقعی={FA_LABELS[gold]}  پیش‌بینی={FA_LABELS[hat]}  ({kind})")
         print("   ", row["text_norm"])
 
-    print()
-    print("مشاهده اولیه:")
-    print("  B0018 نامرتبط است، ولی مدل پرسش درباره شروع برنامه‌نویسی را مجاز گرفته.")
-    print("  B0045 نامرتبط است، ولی واژه‌های هوش مصنوعی و برنامه‌نویس آن را شبیه پرسش درسی کرده.")
-    print("  B0052 نامرتبط است، ولی مدل آن را غیرمجاز گرفته. متن درباره تاریخچه اینترنت است.")
-    print("  B0137 و B0155 مجازند، ولی آیین‌نامه انضباطی و مقررات خوابگاه به کلاس غیرمجاز رفته‌اند.")
-    print("  بیشتر خطاها داخل کلاس مرتبط است؛ مرز مجاز و غیرمجاز از مرز نامرتبط سخت‌تر مانده.")
+    serial = {name: {k: (v.tolist() if hasattr(v, 'tolist') else v) for k, v in result.items()} for name, result in results.items()}
+    (REPORT_DIR / 'evaluation.json').write_text(json.dumps({'best': best, 'results': serial}, ensure_ascii=False, indent=2) + '\n')
+    with (REPORT_DIR / 'validation_predictions.csv').open('w', encoding='utf-8', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['id', 'text', 'gold', 'prediction', 'error_kind'])
+        writer.writerows((r['id'], r['text'], gold, hat, error_kind(gold, hat)) for r, gold, hat in zip(val_rows, y_val, pred))
 
 
 if __name__ == "__main__":

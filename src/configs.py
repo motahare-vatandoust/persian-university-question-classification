@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 import csv
+import json
+from functools import partial
 import sys
 from pathlib import Path
 
@@ -31,25 +33,22 @@ def tokenize_p1(text):
     return text.split()
 
 
-def make_p2_analyzer(fa_stopwords, question_words, negation_words):
-    def analyzer(text):
-        tokens = word_tokenize(text)
-        return remove_stopwords(
-            tokens, "S1", fa_stopwords, question_words, negation_words
-        )
+def analyze(text, fa_stopwords, question_words, negation_words, lemma=False):
+    kept = remove_stopwords(word_tokenize(text), 'S1', fa_stopwords, question_words, negation_words)
+    return [lemmatizer.lemmatize(t) for t in kept] if lemma else kept
 
-    return analyzer
+
+def make_p2_analyzer(fa_stopwords, question_words, negation_words):
+    return partial(analyze, fa_stopwords=fa_stopwords, question_words=question_words, negation_words=negation_words)
 
 
 def make_p3_analyzer(fa_stopwords, question_words, negation_words):
-    def analyzer(text):
-        tokens = word_tokenize(text)
-        kept = remove_stopwords(
-            tokens, "S1", fa_stopwords, question_words, negation_words
-        )
-        return [lemmatizer.lemmatize(token) for token in kept]
+    return partial(analyze, fa_stopwords=fa_stopwords, question_words=question_words, negation_words=negation_words, lemma=True)
 
-    return analyzer
+
+def get_configs():
+    words = [load_word_list(STOPWORD_DIR / name) for name in ('fa_stopwords.txt', 'question_words.txt', 'negation_words.txt')]
+    return [('P1', tokenize_p1, False), ('P2', make_p2_analyzer(*words), False), ('P3', make_p3_analyzer(*words), True)]
 
 
 def train_and_eval(train_rows, val_rows, analyzer, use_ner):
@@ -119,6 +118,9 @@ def main():
     )
     print()
     print("بهترین پیکربندی بر اساس Macro-F1 روی validation:", best)
+    model_dir = ROOT / 'models'
+    model_dir.mkdir(exist_ok=True)
+    (model_dir / 'selected_preprocess.json').write_text(json.dumps({'best': best, 'results': results}, ensure_ascii=False, indent=2) + '\n')
     print("فایل ۱۰ درصد تست تحویل در این مقایسه استفاده نشد.")
 
 

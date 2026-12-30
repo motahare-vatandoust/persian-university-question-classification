@@ -1,12 +1,12 @@
 {
-  "preprocess": "P1",
+  "preprocess": "P3",
   "text_column": "text_norm",
-  "tokenizer": "space",
-  "stopword": false,
-  "lemma": false,
-  "ner": false,
+  "tokenizer": "hazm",
+  "stopword": true,
+  "lemma": true,
+  "ner": true,
   "tfidf": {
-    "analyzer": "space_tokenize",
+    "analyzer": "P3",
     "ngram_range": [
       1,
       1
@@ -25,8 +25,8 @@
     "related_allowed",
     "related_forbidden"
   ],
-  "n_train": 195,
-  "n_val": 36,
-  "val_accuracy": 0.75,
-  "val_macro_f1": 0.7557
+  "n_train": 162,
+  "n_val": 27,
+  "val_accuracy": 0.7407,
+  "val_macro_f1": 0.7234
 }

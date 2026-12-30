@@ -1,0 +1,221 @@
+{
+  "best": "P3",
+  "results": {
+    "P1": {
+      "accuracy": 0.6666666666666666,
+      "macro_p": 0.6618566618566618,
+      "macro_r": 0.6666666666666666,
+      "macro_f1": 0.6592592592592592,
+      "per_p": {
+        "irrelevant": 0.7777777777777778,
+        "related_allowed": 0.5714285714285714,
+        "related_forbidden": 0.6363636363636364
+      },
+      "per_r": {
+        "irrelevant": 0.7777777777777778,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.7777777777777778
+      },
+      "per_f1": {
+        "irrelevant": 0.7777777777777778,
+        "related_allowed": 0.5,
+        "related_forbidden": 0.7
+      },
+      "support": {
+        "irrelevant": 9,
+        "related_allowed": 9,
+        "related_forbidden": 9
+      },
+      "pred": [
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "irrelevant",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "irrelevant",
+        "related_forbidden",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden"
+      ],
+      "cm": [
+        [
+          7,
+          2,
+          0
+        ],
+        [
+          1,
+          4,
+          4
+        ],
+        [
+          1,
+          1,
+          7
+        ]
+      ]
+    },
+    "P2": {
+      "accuracy": 0.5555555555555556,
+      "macro_p": 0.5925925925925926,
+      "macro_r": 0.5555555555555555,
+      "macro_f1": 0.5608465608465608,
+      "per_p": {
+        "irrelevant": 0.8333333333333334,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.5
+      },
+      "per_r": {
+        "irrelevant": 0.5555555555555556,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.6666666666666666
+      },
+      "per_f1": {
+        "irrelevant": 0.6666666666666666,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.5714285714285714
+      },
+      "support": {
+        "irrelevant": 9,
+        "related_allowed": 9,
+        "related_forbidden": 9
+      },
+      "pred": [
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "related_forbidden",
+        "irrelevant",
+        "related_allowed",
+        "related_allowed",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "irrelevant",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden"
+      ],
+      "cm": [
+        [
+          5,
+          3,
+          1
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          6
+        ]
+      ]
+    },
+    "P3": {
+      "accuracy": 0.7407407407407407,
+      "macro_p": 0.7282828282828282,
+      "macro_r": 0.7407407407407408,
+      "macro_f1": 0.723391812865497,
+      "per_p": {
+        "irrelevant": 0.8181818181818182,
+        "related_allowed": 0.6666666666666666,
+        "related_forbidden": 0.7
+      },
+      "per_r": {
+        "irrelevant": 1.0,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.7777777777777778
+      },
+      "per_f1": {
+        "irrelevant": 0.9,
+        "related_allowed": 0.5333333333333333,
+        "related_forbidden": 0.7368421052631579
+      },
+      "support": {
+        "irrelevant": 9,
+        "related_allowed": 9,
+        "related_forbidden": 9
+      },
+      "pred": [
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "irrelevant",
+        "related_allowed",
+        "related_allowed",
+        "irrelevant",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_allowed",
+        "related_forbidden",
+        "irrelevant",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden",
+        "related_forbidden",
+        "related_allowed",
+        "related_forbidden",
+        "related_forbidden"
+      ],
+      "cm": [
+        [
+          9,
+          0,
+          0
+        ],
+        [
+          2,
+          4,
+          3
+        ],
+        [
+          0,
+          2,
+          7
+        ]
+      ]
+    }
+  }
+}

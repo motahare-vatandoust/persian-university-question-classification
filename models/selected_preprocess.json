@@ -1,0 +1,35 @@
+{
+  "best": "P3",
+  "results": {
+    "P1": {
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6592592592592592,
+      "f1_per_class": {
+        "irrelevant": 0.7777777777777778,
+        "related_allowed": 0.5,
+        "related_forbidden": 0.7
+      },
+      "n_features": 586
+    },
+    "P2": {
+      "accuracy": 0.5555555555555556,
+      "macro_f1": 0.5608465608465608,
+      "f1_per_class": {
+        "irrelevant": 0.6666666666666666,
+        "related_allowed": 0.4444444444444444,
+        "related_forbidden": 0.5714285714285714
+      },
+      "n_features": 524
+    },
+    "P3": {
+      "accuracy": 0.7407407407407407,
+      "macro_f1": 0.723391812865497,
+      "f1_per_class": {
+        "irrelevant": 0.9,
+        "related_allowed": 0.5333333333333333,
+        "related_forbidden": 0.7368421052631579
+      },
+      "n_features": 503
+    }
+  }
+}

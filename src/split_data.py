@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import csv
+import json
 import random
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -104,18 +105,24 @@ def check_no_leakage(train, val, holdout):
 
 def main():
     rows = read_rows(RAW_PATH)
-    grouped = group_by_label(rows)
-    holdout_rng = random.Random(SEED)
+    manifest = json.loads((ROOT / 'data/dataset_selection.json').read_text())
+    locked_ids = set(manifest['holdout_ids'])
+    locked = [r for r in rows if r['id'] in locked_ids]
+    assert len(locked) == len(locked_ids)
+    locked_groups = {r['group_id'] for r in locked}
+    assert all(r['id'] in locked_ids for r in rows if r['group_id'] in locked_groups)
+    grouped = group_by_label([r for r in rows if r['id'] not in locked_ids])
     val_rng = random.Random(SEED)
 
-    train, val, holdout = [], [], []
+    train, val, holdout = [], [], locked
     for label in LABELS:
-        class_train, class_val, class_holdout = split_one_class(
-            grouped[label], holdout_rng, val_rng
-        )
+        group_map = grouped[label]
+        sizes = {gid: len(items) for gid, items in group_map.items()}
+        val_ids = pick_groups(group_map, sizes, round(sum(sizes.values()) * .15), val_rng)
+        class_val = rows_from_groups(group_map, val_ids)
+        class_train = rows_from_groups(group_map, [gid for gid in group_map if gid not in val_ids])
         train.extend(class_train)
         val.extend(class_val)
-        holdout.extend(class_holdout)
 
     check_no_leakage(train, val, holdout)
     if len(train) + len(val) + len(holdout) != len(rows):
@@ -125,6 +132,10 @@ def main():
     write_rows(SPLIT_DIR / "train.csv", train)
     write_rows(SPLIT_DIR / "val.csv", val)
     write_rows(SPLIT_DIR / "test_holdout_10pct.csv", holdout)
+    delivery = ROOT / 'تحویل_فاز1_گروه_ب'
+    delivery.mkdir(exist_ok=True)
+    write_rows(delivery / 'test_holdout_10pct.csv', holdout)
+    write_rows(delivery / 'questions_development_90pct.csv', train + val)
 
     print("seed =", SEED)
     for name, part in (("train", train), ("val", val), ("holdout", holdout)):
